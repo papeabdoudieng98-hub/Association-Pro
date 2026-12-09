@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>AssociationPro — Le numérique au service des associations</title>
+<meta name="claude:search" content="Site de présentation d’AssociationPro, une application de gestion pour associations sénégalaises : membres, cotisations, dépenses et bilan. Contient une démo interactive, une grille de tarifs en francs CFA et un formulaire de contact WhatsApp. Style sobre bleu et or.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f9fc;--surface:#fff;--text:#14263a;--muted:#5a6b7d;--brand:#102b46;--accent:#d99a1e;--line:#dde4ec;--ok:#1f8a4c;--onbrand:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1622;--surface:#14233a;--text:#e8eef5;--muted:#9fb0c2;--brand:#5aa0e0;--accent:#f0b441;--line:#243752;--ok:#4cc380;--onbrand:#0c1622;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1622;--surface:#14233a;--text:#e8eef5;--muted:#9fb0c2;--brand:#5aa0e0;--accent:#f0b441;--line:#243752;--ok:#4cc380;--onbrand:#0c1622;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--surface)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.2rem;color:var(--brand)}
+nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--text)}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--brand);color:var(--onbrand);font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hero{padding:64px 0 48px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:.2em 0;color:var(--brand)}
+.hero p{max-width:560px;color:var(--muted);font-size:1.1rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+section{padding:48px 0}
+h2{font-size:1.8rem;margin:.2em 0 .4em;color:var(--brand)}
+.sub{color:var(--muted);max-width:620px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.price{font-size:2rem;font-weight:800;color:var(--brand);margin:6px 0}
+.price small{font-size:.9rem;font-weight:500;color:var(--muted)}
+.card.pop{border:2px solid var(--accent)}
+.card ul{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:.95rem}
+.demo .stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:20px 0}
+.stat b{display:block;font-size:1.4rem;color:var(--brand)}
+.stat span{font-size:.85rem;color:var(--muted)}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+.pill{border:0;border-radius:999px;padding:4px 12px;font-weight:600;cursor:pointer;color:#fff;background:#b3541e}
+.pill.paid{background:var(--ok)}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}
+label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px}
+.row{display:flex;gap:10px;margin-top:12px}
+.row input{flex:1}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center}
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo">AssociationPro</span>
+<nav><a href="#fonctionnalites">Fonctionnalités</a><a href="#demo">Démo</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a></nav></div></header>
+
+<main>
+<div class="wrap hero">
+<span class="tag">Pour les associations sénégalaises</span>
+<h1>Une association mieux organisée, simplement.</h1>
+<p>Suivez vos membres, vos cotisations et vos dépenses au même endroit, et montrez des comptes clairs à vos adhérents. Pensé pour les ASC, les amicales, les tontines et les groupements.</p>
+<div class="cta"><a class="btn" href="#demo">Essayer la démo</a><a class="btn alt" href="#contact">Demander un essai gratuit</a></div>
+</div>
+
+<section id="fonctionnalites"><div class="wrap">
+<h2>L’essentiel, sans complexité</h2>
+<p class="sub">Les outils dont votre bureau a vraiment besoin, utilisables depuis un simple téléphone.</p>
+<div class="grid">
+<div class="card"><h3>Gestion des membres</h3><p>Une liste d’adhérents à jour, avec téléphone et statut.</p></div>
+<div class="card"><h3>Cotisations</h3><p>Montants attendus, versements reçus, restes à payer, membre par membre.</p></div>
+<div class="card"><h3>Dépenses</h3><p>Chaque dépense avec son motif et son justificatif.</p></div>
+<div class="card"><h3>Bilan financier</h3><p>Recettes, dépenses et solde, prêts à présenter en assemblée.</p></div>
+</div></div></section>
+
+<section id="demo" class="demo"><div class="wrap">
+<h2>Démo interactive</h2>
+<p class="sub">Données d’exemple : touchez un statut pour marquer une cotisation comme payée, ou ajoutez un membre.</p>
+<div class="stats">
+<div class="card stat"><b id="sM">0</b><span>Membres</span></div>
+<div class="card stat"><b id="sR">0 F</b><span>Cotisations reçues</span></div>
+<div class="card stat"><b id="sD">0 F</b><span>Dépenses notées</span></div>
+<div class="card stat"><b id="sS">0 F</b><span>Solde théorique</span></div>
+</div>
+<div class="card" style="margin-bottom:16px"><b id="sP">0 %</b> des cotisations collectées<div class="bar"><i id="bar"></i></div></div>
+<div class="tblwrap"><table><thead><tr><th>Membre</th><th>Cotisation</th><th>Statut</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row"><input id="nm" placeholder="Nom du nouveau membre" aria-label="Nom du nouveau membre"><button class="btn" id="add" type="button">Ajouter</button></div>
+</div></section>
+
+<section id="tarifs"><div class="wrap">
+<h2>Des tarifs adaptés à votre budget</h2>
+<p class="sub">Paiement par Wave ou Orange Money. Sans engagement : vous pouvez arrêter à tout moment.</p>
+<div class="grid">
+<div class="card"><h3>Essentiel</h3><div class="price">3 000 F <small>/ mois</small></div><p>Pour les petites associations.</p><ul><li>Jusqu’à 50 membres</li><li>Cotisations et dépenses</li><li>Bilan mensuel</li></ul></div>
+<div class="card pop"><h3>Standard · le plus choisi</h3><div class="price">6 000 F <small>/ mois</small></div><p>Pour les ASC et amicales.</p><ul><li>Jusqu’à 150 membres</li><li>Reçus de cotisation</li><li>Plusieurs responsables</li></ul></div>
+<div class="card"><h3>Pro</h3><div class="price">12 000 F <small>/ mois</small></div><p>Pour les grandes structures.</p><ul><li>Membres illimités</li><li>Plusieurs sections</li><li>Assistance prioritaire</li></ul></div>
+</div>
+<p class="sub" style="margin-top:16px">1er mois gratuit. Deux mois offerts pour un paiement annuel.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Questions fréquentes</h2>
+<details><summary>Faut-il un ordinateur ?</summary><p>Non, tout fonctionne sur téléphone, y compris avec une connexion modeste.</p></details>
+<details><summary>Mes données sont-elles protégées ?</summary><p>Seuls les responsables que vous autorisez peuvent consulter et modifier les données de votre association.</p></details>
+<details><summary>Puis-je reprendre mon fichier Excel ?</summary><p>Oui, nous vous aidons à importer votre liste de membres au démarrage.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap two">
+<div><h2>Parlons de votre association</h2><p class="sub">Remplissez ce formulaire : il prépare un message WhatsApp que vous n’avez plus qu’à envoyer.</p></div>
+<div class="card">
+<label for="fn">Nom et prénom</label><input id="fn">
+<label for="fa">Nom de l’association</label><input id="fa">
+<label for="fc">Nombre de membres</label>
+<select id="fc"><option>Moins de 30</option><option>30 à 100</option><option>101 à 300</option><option>Plus de 300</option></select>
+<label for="fb">Besoin principal</label>
+<select id="fb"><option>Gestion des membres</option><option>Suivi des cotisations</option><option>Suivi des dépenses et bilans</option><option>Plusieurs besoins</option></select>
+<p style="margin:16px 0 0"><a class="btn" id="wa" target="_blank" rel="noopener" href="#">Envoyer via WhatsApp</a></p>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><b>AssociationPro</b> — Le numérique au service des associations · WhatsApp : +221 77 340 92 63</div></footer>
+
+<script>
+(function(){
+var members=[["Awa Diop",1],["Moussa Fall",1],["Fatou Sarr",0],["Ibrahima Ndiaye",1],["Mariama Ba",0],["Cheikh Sow",1]];
+var FEE=5000,SPENT=45000;
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f")+" F"}
+function render(){
+var tb=document.getElementById("rows");tb.innerHTML="";var paid=0;
+members.forEach(function(m,i){
+if(m[1])paid++;
+var tr=document.createElement("tr");
+var a=document.createElement("td");a.textContent=m[0];
+var b=document.createElement("td");b.textContent=fmt(FEE);
+var c=document.createElement("td");var p=document.createElement("button");
+p.type="button";p.className="pill"+(m[1]?" paid":"");p.textContent=m[1]?"Payé":"En attente";
+p.onclick=function(){m[1]=m[1]?0:1;render()};
+c.appendChild(p);tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tb.appendChild(tr)});
+var rec=paid*FEE,pct=Math.round(100*paid/members.length);
+document.getElementById("sM").textContent=members.length;
+document.getElementById("sR").textContent=fmt(rec);
+document.getElementById("sD").textContent=fmt(SPENT);
+document.getElementById("sS").textContent=fmt(rec-SPENT);
+document.getElementById("sP").textContent=pct+" %";
+document.getElementById("bar").style.width=pct+"%"}
+document.getElementById("add").onclick=function(){
+var i=document.getElementById("nm"),v=i.value.trim();
+if(v){members.push([v,0]);i.value="";render()}};
+function wa(){
+var t="Bonjour AssociationPro, je suis "+(document.getElementById("fn").value||"…")+
+", association : "+(document.getElementById("fa").value||"…")+
+", membres : "+document.getElementById("fc").value+
+", besoin : "+document.getElementById("fb").value+". Je souhaite une démonstration.";
+document.getElementById("wa").href="https://wa.me/221773409263?text="+encodeURIComponent(t)}
+["fn","fa","fc","fb"].forEach(function(id){document.getElementById(id).addEventListener("input",wa)});
+wa();render();
+})();
+</script>
+</body>
+</html>
